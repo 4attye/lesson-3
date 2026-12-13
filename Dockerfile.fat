@@ -1,0 +1,26 @@
+FROM python:3.13
+
+WORKDIR /app
+
+# Встановлення системних залежностей та утиліт (збільшує розмір образу)
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libjpeg-dev \
+    zlib1g-dev \
+    libpng-dev \
+    curl \
+    git \
+    vim \
+    procps \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt
+
+COPY app/ ./app/
+COPY model/ ./model/
+COPY example.jpg ./example.jpg
+
+ENTRYPOINT ["python", "app/inference.py"]
+CMD ["example.jpg"]

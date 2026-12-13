@@ -1,0 +1,12 @@
+[OK] Docker вже встановлено: Docker version 29.10.2, build 57d3ebd
+[OK] Docker Compose V2 доступний: Docker Compose version v5.8.1
+[OK] Використовується Python: Python 3.13.18
+[OK] pip версія: pip 26.3.1 from /home/sasha/.local/lib/python3.13/site-packages/pip (python 3.13)
+[OK] Усі ML-бібліотеки (torch, torchvision, pillow) вже встановлені.
+Верифікація встановлених компонентів:
+Docker version 29.10.2, build 57d3ebd
+Docker Compose version v5.8.1
+Python 3.13.18
+pip 26.3.1 from /home/sasha/.local/lib/python3.13/site-packages/pip (python 3.13)
+torch=2.7.0+cpu, torchvision=0.22.0+cpu, pillow=11.2.1
+Перевірку завершено успішно: Sun Dec 13 19:17:28 UTC 2026
