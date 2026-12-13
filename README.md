@@ -57,5 +57,5 @@ docker run --rm -v "$(pwd)/example.jpg:/app/input.jpg:ro" ml-infer-slim:1.0 /app
 ```
 Dockerfile.fat: базується на повному образі python:3.13 (~1 ГБ базового шару), встановлює компілятори (build-essential), утиліти (git, vim, curl) та зберігає кеш pip.
 
-Dockerfile.slim: використовує multi-stage збірку на базі python:3.13-slim. На етапі builder встановлюються Python-залежності у /opt/venv без кешу (--no-cache-dir), а у runtime-етап копіюються лише скомпільовані залежності, код app/ та модель model/model.pt.
+Dockerfile.slim: використовує multi-stage збірку на базі python:3.13-slim. На етапі builder встановлюються Python-залежності в окрему директорію `/install` (`--prefix=/install`) без кешу (--no-cache-dir), а у runtime-етап копіюються лише скомпільовані залежності, код app/ та модель model/model.pt.
 ```
